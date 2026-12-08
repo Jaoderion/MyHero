@@ -1,0 +1,14 @@
+# MyHero API - Apache configuration
+# Works on XAMPP and Hostinger shared hosting (public_html).
+
+Options -Indexes
+
+# Some Apache setups strip the Authorization header before it reaches PHP.
+# This forwards it so "Authorization: Bearer <token>" works everywhere.
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
